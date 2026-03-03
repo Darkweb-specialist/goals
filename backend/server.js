@@ -11,6 +11,11 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+const path = require('path');
+
+// Serve static files
+app.use('/assignments', express.static(path.join(__dirname, '../assignment')));
+app.use('/uploads', express.static(path.join(__dirname, './uploads')));
 
 // Routes
 app.use('/api/auth', require('./routes/authRoutes'));

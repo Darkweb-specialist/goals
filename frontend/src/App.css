@@ -1,8 +1,10 @@
 /* App.css */
 :root {
-  --primary-color: #FACC15; /* Beautiful Yellow */
+  --primary-color: #FACC15;
+  /* Beautiful Yellow */
   --primary-hover: #EAB308;
-  --bg-color: #FAFAFA; /* Off white background */
+  --bg-color: #FAFAFA;
+  /* Off white background */
   --surface-color: #FFFFFF;
   --text-dark: #1F2937;
   --text-light: #6B7280;
@@ -16,6 +18,8 @@
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --primary-subtle: rgba(250, 204, 21, 0.1);
+  --primary-light: rgba(250, 204, 21, 0.4);
 }
 
 [data-theme='dark'] {
@@ -24,6 +28,8 @@
   --text-dark: #F9FAFB;
   --text-light: #9CA3AF;
   --border: #374151;
+  --primary-subtle: rgba(250, 204, 21, 0.05);
+  --primary-light: rgba(250, 204, 21, 0.2);
 }
 
 * {
@@ -52,7 +58,9 @@ button {
   transition: all 0.2s ease;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   font-family: inherit;
   width: 100%;
   padding: 12px 16px;
@@ -63,7 +71,9 @@ input, select, textarea {
   transition: border 0.3s ease;
 }
 
-input:focus, select:focus, textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--primary-color);
 }
@@ -120,7 +130,8 @@ input:focus, select:focus, textarea:focus {
   position: relative;
 }
 
-.auth-divider::before, .auth-divider::after {
+.auth-divider::before,
+.auth-divider::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -129,8 +140,13 @@ input:focus, select:focus, textarea:focus {
   background: var(--border);
 }
 
-.auth-divider::before { left: 0; }
-.auth-divider::after { right: 0; }
+.auth-divider::before {
+  left: 0;
+}
+
+.auth-divider::after {
+  right: 0;
+}
 
 .google-btn {
   display: flex;
@@ -174,6 +190,7 @@ input:focus, select:focus, textarea:focus {
   font-weight: 600;
   text-decoration: underline;
 }
+
 [data-theme='dark'] .auth-switch a {
   color: #fff;
 }
@@ -211,6 +228,14 @@ input:focus, select:focus, textarea:focus {
   color: var(--primary-color);
 }
 
+.sidebar-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  filter: drop-shadow(0 2px 4px rgba(250, 204, 21, 0.3));
+}
+
 .nav-links {
   list-style: none;
   flex: 1;
@@ -227,7 +252,8 @@ input:focus, select:focus, textarea:focus {
   transition: all 0.2s ease;
 }
 
-.nav-links li:hover, .nav-links li.active {
+.nav-links li:hover,
+.nav-links li.active {
   background: rgba(250, 204, 21, 0.1);
   color: var(--text-dark);
   border-right: 4px solid var(--primary-color);
@@ -287,9 +313,10 @@ input:focus, select:focus, textarea:focus {
   gap: 16px;
   margin-bottom: 24px;
 }
+
 .search-input {
-    flex: 1;
-    min-width: 250px;
+  flex: 1;
+  min-width: 250px;
 }
 
 .goals-grid {
@@ -348,8 +375,11 @@ input:focus, select:focus, textarea:focus {
 
 .modal-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -397,13 +427,42 @@ input:focus, select:focus, textarea:focus {
   padding: 4px;
   border-radius: 4px;
 }
+
 .action-btn:hover {
   background: var(--bg-color);
   color: var(--primary-color);
 }
+
 .action-btn.delete:hover {
   color: var(--danger);
   background: #FEF2F2;
+}
+
+.action-btn.locked {
+  cursor: not-allowed;
+  position: relative;
+}
+
+.requirement-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-top: 4px;
+  background: rgba(107, 114, 128, 0.1);
+  color: var(--text-light);
+}
+
+.requirement-tag.done {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.requirement-tag.pending {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
 }
 
 /* App Header specific */

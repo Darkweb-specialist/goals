@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { AuthContext } from '../context/AuthContext';
 import { toast } from 'react-toastify';
-import { Target } from 'lucide-react';
+
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -33,8 +33,8 @@ const Login = () => {
     return (
         <div className="auth-container">
             <div className="auth-card">
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px', color: '#FACC15' }}>
-                    <Target size={48} />
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+                    <img src="/logo.png" alt="GoalTracker Logo" style={{ width: '64px', height: '64px', objectFit: 'contain' }} />
                 </div>
                 <h1>Welcome Back</h1>
                 <p>Login to continue tracking your goals.</p>

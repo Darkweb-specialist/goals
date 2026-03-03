@@ -5,12 +5,12 @@ import { AuthContext } from '../context/AuthContext';
 const Sidebar = ({ theme, toggleTheme, activeCategory, setActiveCategory }) => {
     const { logout } = useContext(AuthContext);
 
-    const categories = ['All', 'Personal', 'Career', 'Education', 'Health', 'Finance', 'Custom'];
+    const categories = ['All', 'Education', 'Health'];
 
     return (
         <div className="sidebar">
             <div className="sidebar-brand">
-                <Target className="icon" size={28} />
+                <img src="/logo.png" alt="GoalTracker Logo" className="sidebar-logo" />
                 GoalTracker
             </div>
 
